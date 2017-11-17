@@ -1,4 +1,3 @@
-
 // See https://isis.apache.org/guides/dg/resources/asciidoc-writers-guide.pdf
 = TRK-USB-MPC5643L -- Open Source Toolchain Support for a low-cost PowerPC Evaluation Board
 :Author:    Peter Vranken
@@ -9,7 +8,7 @@
 == Introduction
 
 This project aims to support the software development for the NXP PowerPC
-micro controller MPC5643L with professional yet free of charge software
+microcontroller MPC5643L with professional yet free of charge software
 development tools. It's not difficult to find a GNU C cross compiler for the
 PowerPC architecture in the Internet but as a matter of experience it's
 quite cumbersome to make it produce a flashable and running piece of code.
@@ -27,7 +26,7 @@ configuration of these will need particular investigation and specific
 solutions. This project focuses on a single such configuration and offers
 a clean solution for that one. It might be possible or not possible, more
 or less difficult or more or less effortful to migrate this solution to other
-revisions or ports of GCC or other derivates from the micro controller
+revisions or ports of GCC or other derivates from the microcontroller
 family but this is considered your responsibility and out of scope of this
 project.
 
@@ -68,8 +67,8 @@ particular added value.
 
 The code and scripts are documented by source code comments.
 
-Most relevant documentation about the evaluation board and the micro
-controller has been collected in root level folder
-https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/doc[`doc`] and
-much, much more can be found in the Internet.
+Most relevant documentation about the evaluation board and the
+microcontroller has been collected in root level folder
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/doc[`doc`]
+and much, much more can be found in the Internet.
 
