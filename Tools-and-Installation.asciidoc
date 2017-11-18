@@ -65,10 +65,10 @@ The Windows compiler is downloaded as a ZIP archive. All you have to do
 for installation is unzipping the archive at any location with blankless
 path.
 
-NOTE: The GNU make doesn't support path designations which contains
-blanks. If you install the compiler (or any other tool) at a path with
-blanks then the build will fail. In particular, don't install in Windows'
-default path `c:\Program Files`.
+NOTE: GNU make doesn't support path designations which contains blanks. If
+you install the compiler (or any other tool) at a path with blanks then
+the build will fail. In particular, don't install in Windows' default path
+`c:\Program Files`.
 
 You don't need to add the path to the GCC executables to your system path.
 You may do so in the unlikely case that this project is the only one on
@@ -88,6 +88,7 @@ shortcut
 and everything is well-prepared for building the code. Note, prior to
 using the shortcut, you will have to customize the sub-script
 https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/setEnv.ps1[setEnv.ps1].
+Open it in a text editor and look for all tags `TODO`.
 
 At this point you should be able to build the samples from the
 command line. Open a shell window, set the environment variable
@@ -105,9 +106,8 @@ compiler's executables to the search path and type:
     make help
     make -s build
 
-The examples assume you use the Windows PowerShell shell. On Linux, `(gcm
-app).path` becomes `which app`, in Windows' Command Prompt you'd type
-`where app` instead of `gcm`.
+The examples assume you use Windows PowerShell. On Linux, `(gcm app).path`
+becomes `which app`, in Windows' Command Prompt you'd type `where app`.
 
 All commands but the last two only prove whether the environment is
 correctly setup. The make processor and the compiler need to be found
@@ -121,3 +121,75 @@ If all commands succeed then you should end up with file
 `<rootFolderOfProject>\LSM\startup\bin\ppc\DEBUG\TRK-USB-MPC5643L-startup.elf`;
 your compiler installation is alright and the file
 `TRK-USB-MPC5643L-startup.elf` can be flashed on the evaluation board.
+
+== CodeWarrior
+
+=== Download and installation
+
+The CodeWarrior Eclipse IDE 10.7 is used for flashing and debuging. A possible
+download location is given in the project's root
+https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/readMe.adoc[readme].
+
+The installation is done according to the guidance of the installer. The
+installation path should better not contain blanks, although this is
+likely not essential for the CodeWarrior installation.
+
+=== Opening the IDE
+
+The CodeWarrior can be used for compilation and linkage, too. The supplied
+project configuration files are setup such that the software build can be
+done by click on Eclipse' hammer icon. Essentially, this is no more than
+configurating the command line to run the external build in the project
+settings. (Eclipse internal builder is not used at all.) The external
+build requires some environmental settings (see <<Installation of Compiler>>)
+and so must the CodeWarrior Eclipse not be started without
+preparing the environment accordingly.
+  footnote:[Eclipse permits adjusting the environment as part of the
+project settings, too, but this is untransparent and error prone and would
+make the project dependent on the individual computer installation. Better
+to avoid it.]
+
+Another aspect of starting the Eclipse IDE is the location of the
+workspace. The workspace will contain very project specific settings (e.g.
+about how to flash) and it makes no sense to do this in a global
+workspace, which is Eclipse default. Instead, only start Eclipse with
+command line option `-data` in order to control, where to place the
+workspace data.
+
+For Windows users, both aspects have been considered by PowerShell script
+https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/CW-IDE.ps1[CW-IDE.ps1].
+Only open the CoderWarrior Eclipse IDE by double-clicking this shortcut.
+The workspace will appear as local folder `<rootFolderOfProject>\workspaceCW`.
+
+Note, the shortcut reuses the sub-script
+https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/setEnv.ps1[setEnv.ps1],
+which had already been customized for the compiler installation.
+
+Linux users will have no troubles with migrating the trivial scripts to
+their native shell.
+
+=== Loading the projects
+
+When opening the CodeWarrior IDE the first time, Eclipse exposes an empty
+workspace. (A workspace is not part of the project; the workspace mainly
+contains your personal settings and must not be put into the revision
+control system.)
+
+Load the Eclipse projects from this GitHub project into your workspace. To
+do so, right-click "Import..." in the project explorer view. Choose
+"General/Existing Projects into Workspace" and browse to folder
+`<rootFolderOfProject>\DPM`. All listed sample projects may be imported.
+Do not check "Copy projects into workspace". See figure
+<<figImportProjects>>.
+
+[[figImportProjects]]
+.Importing the sample projects into the Eclipse workspace
+image::Tools-and-Installation.resources/CodeWarrior-importExistingProjects.jpg[width=50%,align="center"]
+
+You should now be able to build any imported sample project by first
+selecting a project, choosing the build configuration (`DEBUG` or
+`PRODUCTION`) and then clicking the hammer icon.
+
+If you get some kind of "file not found" errors then you've likely not
+properly considered the preparation of the environment, which the Eclipse
+process is started in, see above.
