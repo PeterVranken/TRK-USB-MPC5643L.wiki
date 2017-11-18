@@ -7,10 +7,10 @@
 
 == Overview
 
-This project basically is about building software for the microcontroller
+This project is basically about building software for the microcontroller
 NXP MPC5643L (equivalent to STMicroelectronics SPC56EL60) using the Open
-Source GNU cross compiler collection (GCC). Installation of tools
-basically means to download and install the right revision of GCC.
+Source GNU cross compiler collection (GCC). Installation of tools means in
+the first place to download and install the right revision of GCC.
 
 Building software with GCC actually mans to have a build manager tool. We
 apply the GNU make processor for this. GNU make is available in various
@@ -126,7 +126,7 @@ your compiler installation is alright and the file
 
 === Download and installation
 
-The CodeWarrior Eclipse IDE 10.7 is used for flashing and debuging. A possible
+The CodeWarrior Eclipse IDE 10.7 is used for flashing and debugging. A possible
 download location is given in the project's root
 https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/readMe.adoc[readme].
 
@@ -139,8 +139,8 @@ likely not essential for the CodeWarrior installation.
 The CodeWarrior can be used for compilation and linkage, too. The supplied
 project configuration files are setup such that the software build can be
 done by click on Eclipse' hammer icon. Essentially, this is no more than
-configurating the command line to run the external build in the project
-settings. (Eclipse internal builder is not used at all.) The external
+configuring the command line to run the external build in the project
+settings. (Eclipse' internal builder is not used at all.) The external
 build requires some environmental settings (see <<Installation of Compiler>>)
 and so must the CodeWarrior Eclipse not be started without
 preparing the environment accordingly.
@@ -152,13 +152,13 @@ to avoid it.]
 Another aspect of starting the Eclipse IDE is the location of the
 workspace. The workspace will contain very project specific settings (e.g.
 about how to flash) and it makes no sense to do this in a global
-workspace, which is Eclipse default. Instead, only start Eclipse with
-command line option `-data` in order to control, where to place the
+workspace, which is Eclipse' default behavior. Instead, only start Eclipse
+with command line option `-data` in order to control, where to place the
 workspace data.
 
 For Windows users, both aspects have been considered by PowerShell script
 https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/CW-IDE.ps1[CW-IDE.ps1].
-Only open the CoderWarrior Eclipse IDE by double-clicking this shortcut.
+Only open the CodeWarrior Eclipse IDE by double-clicking this shortcut.
 The workspace will appear as local folder `<rootFolderOfProject>\workspaceCW`.
 
 Note, the shortcut reuses the sub-script
@@ -168,7 +168,7 @@ which had already been customized for the compiler installation.
 Linux users will have no troubles with migrating the trivial scripts to
 their native shell.
 
-=== Loading the projects
+=== Loading the projects into the workspace
 
 When opening the CodeWarrior IDE the first time, Eclipse exposes an empty
 workspace. (A workspace is not part of the project; the workspace mainly
@@ -176,20 +176,149 @@ contains your personal settings and must not be put into the revision
 control system.)
 
 Load the Eclipse projects from this GitHub project into your workspace. To
-do so, right-click "Import..." in the project explorer view. Choose
-"General/Existing Projects into Workspace" and browse to folder
+do so, right-click "Import..." in the project explorer view to the left.
+Choose "General/Existing Projects into Workspace" and browse to folder
 `<rootFolderOfProject>\DPM`. All listed sample projects may be imported.
 Do not check "Copy projects into workspace". See figure
 <<figImportProjects>>.
 
 [[figImportProjects]]
 .Importing the sample projects into the Eclipse workspace
-image::Tools-and-Installation.resources/CodeWarrior-importExistingProjects.jpg[width=50%,align="center"]
+image::Tools-and-Installation.resources/CodeWarrior-importExistingProjects.jpg[width=80%,align="center"]
 
 You should now be able to build any imported sample project by first
 selecting a project, choosing the build configuration (`DEBUG` or
 `PRODUCTION`) and then clicking the hammer icon.
 
-If you get some kind of "file not found" errors then you've likely not
+If you get some kind of "file not found" error then you've likely not
 properly considered the preparation of the environment, which the Eclipse
 process is started in, see above.
+
+=== Flashing and debugging the software
+
+After loading the project files and building the software, the binary file
+(`*.elf`) can be flashed to the evaluation board. Connect the board with
+the USB cable.
+
+Flashing the binary can be done by script and by GUI. The latter is more
+convenient but requires quite a lot of configuration first. Unfortunately,
+this configuration is not saved in the project file but in your personal
+workspace. We cannot provide it in the RCS. You will have to repeat the
+configuration for each new project and each time you begin a new
+workspace. Below, you can find an outline how to configure the GUI flash
+tool.
+
+Flashing by script is uncritical. The script is part of the GitHub project
+and all you have to do is to run it:
+
+Each sample has the files
+`<rootFolderOfSample>\makefile\debugger\flashDEBUG.tcl` and
+`<rootFolderOfSample>\makefile\debugger\flashPRODUCTION.tcl`. In the
+CodeWarrior IDE, switch to the "Debugger Shell" window; if not yet open, you
+will find it in the menu at "Window/Show View/Other.../Debug/Debugger
+Shell".
+
+In the Debugger Shell window and given if you had built the chosen sample's
+DEBUG configuration before, type:
+
+    cd <rootFolderOfSample>/makefile/debugger
+    source flashDEBUG.tcl
+
+The flash ROM of the MPC5643L is erased and the binary file
+`<rootFolderOfSample>\bin\ppc\DEBUG\TRK-USB-MPC5643L-<sample>.elf` is
+downloaded and flashed.
+
+After flashing, the software can be started either by pressing the reset
+button on the evaluation board or by launching the related, pre-configured
+Eclipse debug configuration. (See menu, "Run/Debug
+Configurations.../CodeWarrior/Debug <sample> (DEBUG)", then button
+"Debug".)
+
+==== Configuring the CodeWarrior GUI for flashing
+
+Using the CodeWarrior GUI for flashing is an alternative to running the
+flash scripts. It requires some initial setup work but is then more
+intuitive and convenient in daily use.
+
+Using the CodeWarrior GUI for flashing means to define a "Target Task" for
+each sample project and each of its compilation configurations (i.e.
+`DEBUG` or `PRODUCTION`). Once defined, the task is stored in the
+workspace and can be reused. This is an outline how to create such a task.
+You will need several such tasks but the further ones can better be made
+by first copying an existing one and then modifying its settings.
+
+A new task is easiest created by clicking on the black triangle next to
+the icon lightning, then "Flash File to Target". Figure
+<<figUseFlashProgrammer>> shows how to fill in the dialog. The image shows
+which settings to make for flashing entry sample `startup` in `DEBUG`
+compilation.
+
+Note, flashing a Book E application is fundamentally different from a VLE
+application. When making the settings, always select the right instruction
+set. This relates to the "Connection" and the "Flash Configuration File".
+
+Note, the "File to Flash" should be selected by button "Workspace..." in
+order to get a project-relative path designation.
+
+[[figUseFlashProgrammer]]
+.Creating a new flash procedure ("Target Task")
+image::Tools-and-Installation.resources/CodeWarrior-useFlashProgrammer.jpg[width=80%,align="center"]
+
+On closing the dialog, you are prompted how to save the flash task.
+Respond according to figure <<figSaveFlashTask>>, which will store the
+task in your workspace. Consider putting a check mark on "Do not ask me
+again for this task".
+
+[[figSaveFlashTask]]
+.Safely save the new task in the Eclipse workspace
+image::Tools-and-Installation.resources/CodeWarrior-saveFlashTask.jpg[width=50%,align="center"]
+
+The new flash task is usable after closing the dialog; it appears in 
+list "Target Tasks" in the bottom right Eclipse window.
+
+The new task should still undergo a modification before using it. A flash
+task is built on a run configuration, which contains all required
+information about target device and communication channel. The task has
+been created with a default run configuration but it should better use the
+fully specified run configuration from the sample project it is made for.
+See figure <<figChangeRunConfig>>: Right click into column "Run
+Configuration", click "Change Run Configuration" and select the one, which
+belongs to the sample and to the compile configuration.
+
+[[figChangeRunConfig]]
+.Change the run configuration that is referenced by a "Target Task"
+image::Tools-and-Installation.resources/CodeWarrior-changeRunConfig.jpg[width=55%,align="center"]
+
+The new task is now ready to use. Select the task and click icon
+"Execute" (green circle with white triangle) to try flashing.
+
+The default run configuration from the Target Task creation should be
+removed from the workspace. This can be done in dialog "Run
+Configurations...", which is found in the menu, "Run/Debug
+Configurations...". See figure <<figRemoveObsoleteRunConfig>> for details.
+
+[[figRemoveObsoleteRunConfig]]
+.Remove obsolete default run configuration
+image::Tools-and-Installation.resources/CodeWarrior-removeObsoleteRunConfig.jpg[width=40%,align="center"]
+
+To create another flash task, copy an existing one by right-clicking
+"Duplicate" and changing the run configuration appropriately and according
+to figure <<figChangeRunConfig>>. At this point the new copy would flash
+the same binary file, which is not what you want. The binary file to flash
+is specified in the task. Open it by double-clicking into the list view
+"Target Tasks". The task is specified as a list of "Flash Programmer
+Actions" and double-clicking action "Erase and Program" will give you the
+opportunity to change the file name. However, the best way to do is not to
+specify a file but to delegate the file reference to the associated run
+configuration; put a check mark on "Use File from Launch Configuration".
+See figure <<figRefineFlashTask>> for details.
+
+NOTE: You always need to copy a Book E task for other Book E applications
+and a VLE task for other VLE tasks.
+
+[[figRefineFlashTask]]
+.How to reference the binary file in the new flash task
+image::Tools-and-Installation.resources/CodeWarrior-refineFlashTask.jpg[width=95%,align="center"]
+
+Once a flash task is configured like this, you can "Duplicate" it and will
+just have to change the associated run configuration to finalize it.
