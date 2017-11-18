@@ -1,4 +1,4 @@
-= Tool and Installation
+= Tools and Installation
 :Author:    Peter Vranken
 :Email:     mailto:Peter_Vranken@Yahoo.de
 :Revision:  1
@@ -94,20 +94,22 @@ command line. Open a shell window, set the environment variable
 `GCC_POWERPC_HOME`, add the path `%GCC_POWERPC_HOME%\bin` holding the
 compiler's executables to the search path and type:
 
-    gcm make
-    gcm mingw32-make
+    (gcm make).path
+    (gcm mingw32-make).path
     make --version
-    gcm powerpc-eabivle-gcc
+    (gcm powerpc-eabivle-gcc).path
+    (gcm cp.exe).path
+    (gcm echo.exe).path
     cd <rootFolderOfProject>\LSM\Startup
     dir GNUmakefile
     make help
     make -s build
 
-The examples assume you use the Windows PowerShell shell. On Linux, `gcm`
-becomes `which`, in Windows' Command Prompt you'd type `where` instead of
-`gcm`.
+The examples assume you use the Windows PowerShell shell. On Linux, `(gcm
+app).path` becomes `which app`, in Windows' Command Prompt you'd type
+`where app` instead of `gcm`.
 
-All commands but the last two ones ensure that the environment is
+All commands but the last two only prove whether the environment is
 correctly setup. The make processor and the compiler need to be found
 through the search path and the printed version of make should indicate
 that we have revision 3.81 or more recent and -- for Windows users -- that

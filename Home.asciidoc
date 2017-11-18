@@ -57,8 +57,10 @@ https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM[`LSM`]
 
 == Installation
 
-Please, find more details on installing the required development tools
-in Wiki page Tools (TODO).
+Please, find more details on installing the required development tools in
+Wiki page
+https://github.com/PeterVranken/TRK-USB-MPC5643L/wiki/Tools-and-Installation[Tools
+and Installation].
 
 == Documentation
 
