@@ -17,7 +17,7 @@ another matter to flash it and to find and setup a debugger to step through
 it.
 
 .The NXP evaluation board TRK-USB-MPC5643L
-image::https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/doc/TRK-USB-MPC5643L.jpg[TRK-USB-MPC5643L,60%,align="center"]
+image::images_Home/TRK-USB-MPC5643L.jpg[TRK-USB-MPC5643L,60%,align="center"]
 
 None of these tasks can be solved in general. There are too many
 dependencies on the host machine, the specific chip from the PowerPC
