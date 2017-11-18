@@ -1,1 +1,121 @@
-TODOC
+= Tool and Installation
+:Author:    Peter Vranken
+:Email:     mailto:Peter_Vranken@Yahoo.de
+:Revision:  1
+:toc:       left
+:numbered:
+
+== Overview
+
+This project basically is about building software for the microcontroller
+NXP MPC5643L (equivalent to STMicroelectronics SPC56EL60) using the Open
+Source GNU cross compiler collection (GCC). Installation of tools
+basically means to download and install the right revision of GCC.
+
+Building software with GCC actually mans to have a build manager tool. We
+apply the GNU make processor for this. GNU make is available in various
+revisions and -- this is irrelevant for Linux users -- in two major ports
+for Windows, Cygwin and MinGW. There are significant differences between
+elder and newer revisions and, more relevant, between the two ports. So
+the next issue is to select the GNU make, which is compatible with our
+build scripts, the makefiles.
+
+The makefiles command the build but many of the steps to take are actually
+done by external tools. This are obviously compiler and linker but some
+more external tools are required. The makefile runs a few command line
+tools like `rm`, `cp`, `echo`, `cat`, which are not element of the
+compiler installation. Windows users need to have these tools in the
+system search path. They will have to install the "Unix Tools", which is
+available from Cygwin or MinGW.
+  footnote:[The MinGW port of the Unix Tools is preferred, since this by
+principle avoids the use of the Cygwin make processor, which is
+incompatible with our makefiles.]
+
+Building the software is not all. We want to flash and debug it, too. This
+project doesn't suggest an Open Source solution for this but a freely
+downloadable, free of charge solution, which is unlimited and
+unrestricted, both, technically and by terms of license. This is the
+CodeWarrior by NXP, an Eclipse based IDE that integrates the P&E
+Microcomputer Systems' flash tool and debugger. (The P&E debugger hardware
+is already mounted on our evaluation board and accessible through USB.)
+
+The complete list of required tools together with download sites can be
+found in the project's root
+https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/readMe.adoc[readme].
+
+== Installation of Compiler
+
+The NXP PowerPC chips support two instruction sets, the original Power
+Architecture Book E and the newer, more compact VLE instructions. This
+projects provides code samples for both and you will require a GCC
+supporting VLE to build all samples. Unfortunately, most download sites
+still offer only the elder Book E GCC and the VLE compilers have other
+command line options than these. So, even if you only want to build only
+the Book E samples, you will require the VLE compiler.
+  footnote:[Alternatively, you may consider reworking the compiler and
+linker settings in the makefile rules. See
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/8ee6b6a13ba6917b657308f95b18cb226c35eb60/LSM/startup/makefile[initial
+revisions of folder makefile]: the project had started with a Book E
+compiler.]
+
+A possible download location for Windows is given in the project's root
+https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/readMe.adoc[readme].
+
+The Windows compiler is downloaded as a ZIP archive. All you have to do
+for installation is unzipping the archive at any location with blankless
+path.
+
+NOTE: The GNU make doesn't support path designations which contains
+blanks. If you install the compiler (or any other tool) at a path with
+blanks then the build will fail. In particular, don't install in Windows'
+default path `c:\Program Files`.
+
+You don't need to add the path to the GCC executables to your system path.
+You may do so in the unlikely case that this project is the only one on
+your machine using a GCC. Otherwise, the build scripts make use of an
+environment variable to point to the compiler installation.
+
+The environment variable `GCC_POWERPC_HOME` holds the path to the root
+folder of the GNU compiler, where the folders `bin`, `include` and `lib`
+are found in. The variable can be set persistently or locally in the
+process, you are starting the compilation from (i.e. a shell window,
+Emacs, Eclipse, etc.). Doing so, easily allows to exchange the compiler
+revision on the fly. For Windows users a PowerShell script has been added
+to support dynamic setting of the variable and the system search path
+variable `PATH`. Open PowerShell only by double-click on the provided
+shortcut
+(https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/powershell.exe.lnk)
+and everything is well-prepared for building the code. Note, prior to
+using the shortcut, you will have to customize the sub-script
+https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/setEnv.ps1[setEnv.ps1].
+
+At this point you should be able to build the samples from the
+command line. Open a shell window, set the environment variable
+`GCC_POWERPC_HOME`, add the path `%GCC_POWERPC_HOME%\bin` holding the
+compiler's executables to the search path and type:
+
+    gcm make
+    gcm mingw32-make
+    make --version
+    gcm powerpc-eabivle-gcc
+    cd <rootFolderOfProject>\LSM\Startup
+    dir GNUmakefile
+    make help
+    make -s build
+
+The examples assume you use the Windows PowerShell shell. On Linux, `gcm`
+becomes `which`, in Windows' Command Prompt you'd type `where` instead of
+`gcm`.
+
+All commands but the last two ones ensure that the environment is
+correctly setup. The make processor and the compiler need to be found
+through the search path and the printed version of make should indicate
+that we have revision 3.81 or more recent and -- for Windows users -- that
+it is a MinGW port. (Note, many MinGW distributions of GCC offer a copy of
+`make.exe` named `mingw32-make.exe` in order to make the port
+transparent.)
+
+If all commands succeed then you should end up with file
+`<rootFolderOfProject>\LSM\startup\bin\ppc\DEBUG\TRK-USB-MPC5643L-startup.elf`;
+your compiler installation is alright and the file
+`TRK-USB-MPC5643L-startup.elf` can be flashed on the evaluation board.
