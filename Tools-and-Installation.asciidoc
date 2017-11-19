@@ -230,8 +230,8 @@ downloaded and flashed.
 
 After flashing, the software can be started either by pressing the reset
 button on the evaluation board or by launching the related, pre-configured
-Eclipse debug configuration. (See menu, "Run/Debug
-Configurations.../CodeWarrior/Debug <sample> (DEBUG)", then button
+Eclipse debug configuration. (Go to the menu, "Run/Debug
+Configurations.../CodeWarrior/Debug <sample> (DEBUG)", then click button
 "Debug".)
 
 ==== Configuring the CodeWarrior GUI for flashing
@@ -248,7 +248,7 @@ You will need several such tasks but the further ones can better be made
 by first copying an existing one and then modifying its settings.
 
 A new task is easiest created by clicking on the black triangle next to
-the icon lightning, then "Flash File to Target". Figure
+the blue icon "lightning", then "Flash File to Target". Figure
 <<figUseFlashProgrammer>> shows how to fill in the dialog. The image shows
 which settings to make for flashing entry sample `startup` in `DEBUG`
 compilation.
@@ -313,12 +313,12 @@ specify a file but to delegate the file reference to the associated run
 configuration; put a check mark on "Use File from Launch Configuration".
 See figure <<figRefineFlashTask>> for details.
 
-NOTE: You always need to copy a Book E task for other Book E applications
-and a VLE task for other VLE tasks.
+NOTE: You always need to copy a Book E flash task for other Book E
+applications and a VLE flash task for other VLE tasks.
 
 [[figRefineFlashTask]]
 .How to reference the binary file in the new flash task
-image::Tools-and-Installation.resources/CodeWarrior-refineFlashTask.jpg[width=95%,align="center"]
+image::Tools-and-Installation.resources/CodeWarrior-refineFlashTask.jpg[width=100%,align="center"]
 
 Once a flash task is configured like this, you can "Duplicate" it and will
 just have to change the associated run configuration to finalize it.
