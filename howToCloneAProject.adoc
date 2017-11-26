@@ -1,0 +1,277 @@
+== How to clone a project
+:Author:    Peter Vranken
+:Email:     mailto:Peter_Vranken@Yahoo.de
+:toc:       left
+:xrefstyle: short
+
+The samples are not meant ready to use solutions for any particular
+purpose but they are meant a starting point and building blocks for your
+aimed application. Therefore setting up a new development project on the
+basis of one of the samples will be a natural and essential task.
+Unfortunately, this is not so easy.
+
+Compilation and linkage of the flashable binary file doesn't cause any
+trouble. The makefiles define everything needed and just doing a file copy
+will preserve all required information for the build of your application.
+All you will still have to do is to change a few top level settings like
+target file name and list of source code folders.
+
+The Eclipse part is the challenge and Eclipse is unavoidable for flashing
+and debugging. On the one hand is there a non trivial set of required
+settings for successfully connecting the debugger to the target and on the
+other hand is the way, how Eclipse stores its settings amazingly
+untransparent. All lot of faults can occur and some of these will not even
+hinder you to do your job so that they many stay unrecognized for a while.
+Here are some considerations:
+
+* Eclipse can store settings in the project files (mostly `.project` and
+  `.cproject` in the root of an Eclipse project but it can store them in
+  the local workspace, too. The requirement is clear, all settings, which
+  are needed for repeating the build, for flashing and debugging belong
+  to the project part of the settings and all personal customization like
+  window arrangement, opened files, fonts, etc. belong into your
+  workspace. Unfortunately, while this requirement is basically fulfilled
+  remain many essential settings for which it depends. Depending on how
+  you use Eclipse they can appear in the project settings as it should or
+  in the workspace -- but you don't know
+* The workspace mainly contains your personal customization and must
+  therefore not be stored in the revision control system (RCS, e.g. SVN or
+  Git). If essential setting go there then the rest of team will not be able
+  to reproduce the work -- and you are not even aware of the problem as it
+  works fine at your side
+** A way to test is to open a new workspace at another location, import
+   the project(s) and retry the complete build, flash, debug procedure
+* CodeWarrior uses plugins to extend Eclipse with flashing and debugging.
+  The plugins use their own concept of storing settings. They add more XML
+  files to the root of the Eclipse project
+* The CodeWarrior files are not self-contained. Instead they use
+  references to external property objects. Just copying these files
+  together with
+  the rest of a sample to create a new sample fails -- the references point to the
+  same property objects and the copied sample is no longer self-contained.
+  If you try loading your new project in another, unrelated workspace then
+  flashing and/or debugging is no longer possible. The same happens to
+  your team members if they download your project file from the RCS and
+  import it
+* In Eclipse some essential property objects for flashing and debugging
+  can be copied with the context menu entry "Duplicate". Using this option
+  seems to be exactly what you need and even better then copying (and
+  modifying) some configuration files outside Eclipse and without
+  awareness of it. Unfortunately, the operation only implements a shallow
+  copy of the objects, where a deep copy would be essential.
+  Unfortunately, you cannot make a deep copy yourself by iterating through
+  the entire object and making a shallow copy for each sub-element, bottom
+  up: For the deeper, nested objects there's simply no copy operation
+  offered any more
+* At some locations the property set is transparent in that a property is
+  a reference to a file and the file contains in readable format what it
+  is meant for. Sometimes the referenced files are not dependent on the
+  sample, e.g. memory description of the microcontroller. These files could
+  be read from a shared location. However, to keep the samples
+  self-contained and reusable in different, unrelated workspaces, we
+  decided to have an identical copy of these files in every sample
+  
+It's tricky, time consuming and has a certain potential of frustration to
+overcome these issues. Therefore, we propose a recipe, how to copy an
+existing sample. The recipe is lengthy and it's not always evident, why a
+step is needed. Don't worry, just do it. The recipe meets the following
+requirements:
+
+* The copied samples stays self-contained. All needed settings files and
+  build scripts are contained, there are no cross references to resources
+  of other samples/Eclipse projects
+* Building of flashable file is possible
+* Flashing is possible by script from the Eclipse Debugger Shell window
+* Debugging is possible
+* The copied sample can be moved to any other location and it can be
+  imported in another CodeWarrior 10.7 workspace. Building, flashing per
+  script and debugging is possible just as before
+* The files of the new sample can be out into your RCS and they will still
+  permit to reproduce build, flashing and debugging after checkout onto
+  another machine
+  
+// @todo Use fragments
+//images:
+//
+//06: Board should be connected, click "Refresh" to find it and select it
+//("Interface" and "Port").
+//
+//07: Button "Search Project" doesn't work because binary files of an
+//external build (i.e. using an external makefile) are not recognized by
+//this Eclipse dialog. Specify the path to the binary using an Eclipse variable
+//(${ProjDirPath}). Do not use an absolute path. This inhibits later
+//relocation of your software.
+
+== The recipe to clone an existing sample
+
+* Close Eclipse, i.e. the CodeWarrior IDE
+* Copy an existing sample. Copy one of the folders in the common parent
+  folder `LSM`. Don't relocate the folder, the copied folder remains in
+  `LSM`
+** Copy a sample supporting the aimed instruction set, don't start with a
+   Book E sample if you want to have a VLE application and vice versa
+** Tip: Don't copy sample "startup". The word _startup_ appears in the
+   files in others contexts than as Eclipse project name, which makes later
+   search and replace of the sample name more error prone
+* Note, all further steps relate to the copied folder with the new sample
+* Remove three CodeWarrior XML files/folders with project properties from
+  the root new sample:
+** `.cwGeneratedFileSetLog`
+** `ReferencedRSESystems.xml`
+** Folder `.settings` (Only present after initially working with an
+   Eclipse project)
+* Two files `*.launch` in `makefile\debugger\EclipseLaunchConfiguration`
+  reflect the sample name. Rename these files according to the name of
+  your new sample
+* Replace sample name in the following files:
+** `.cproject`, `.project`, `GNUmakefile` in the samples root folder
+** The two launch configurations in folder
+   `makefile\debugger\EclipseLaunchConfiguration`, you had renamed just
+   before. (`Show system environment.launch` doesn't contain the sample
+   name)
+** Two flash scripts, `flashDEBUG.tcl` and `flashPRODUCTION.tcl`, in
+   folder `makefile\debugger`
+* Close Eclipse, rename the Eclipse workspace folder `workspaceCW`, which
+  is located in the project root. This is likely not required; it's meant
+  just for safety, your existing workspace won't be touched
+* Run CW-IDE.ps1 in the project root, Eclipse opens with a new, blank
+  workspace 
+* Import the copied sample as only Eclipse project into the workspace
+** Right-click into the Project Explorer, "Import.../Select an import
+   source:/General/Existing Projects into Workspace"
+** Click "Next"
+** Click "Browse": Select root folder of the copied sample
+** Do not check "Copy projects into workspace".
+   <<figImportExistingProject>> shows the import dialog prior to
+   confirmation by click on "Finish"
+
+[[figImportExistingProject]]
+.Import an existing project into the Eclipse workspace
+image::howToCloneAProject_images/01-importExistingProject.jpg[width="50%"]
+
+* Clean and build both configurations of the Eclipse project (i.e. of the
+  copied sample)
+* Click "Run/Debug Configurations..." to open dialog "Debug
+  Configurations": All settings are correct except for the missing
+  debugger connection (Drop down box "Connection:" is empty)
+* Create a new HW connection and a new HW target object step by step.
+  Click "New..." to open wizard "New Connection"
+** Select "CodeWarrior Bareboard Debugging/Hardware or Simulator
+   Connection" (see <<figNewConnection>>). Next page "Hardware or Simulator
+   Connection" opens
+
+[[figNewConnection]]
+.Use wizard to create a new hardware connection property object
+image::howToCloneAProject_images/03-newConnection.jpg[width="80%"]
+
+** Field "Name": HardwareConnectionMPC5643L_LSM_BookE_<sampleName> or
+   HardwareConnectionMPC5643L_LSM_VLE_<sampleName>
+** Field "Description": Hardware connection for MPC5643L in Lockstep Mode and
+   using Book E (or: VLE) instructions
+** Drop down box "Template": None
+** Drop down box "Target": Click "New...". Dialog "Hardware or Simulator Target" opens
+*** Field "Name": HardwareTargetMPC5643L_LSM_BookE_<sampleName> or
+    HardwareTargetMPC5643L_LSM_VLE_<sampleName> 
+*** Field "Description": Hardware description for MPC5643L in Lockstep
+    Mode using Book E (or: VLE) instructions
+*** Drop down box "Template": None
+*** Drop down box "Target type": MPC5643L (Type this word, don't copy &
+    paste it.) A new pane appears in the dialog
+*** Select Tab "Initialization" of dialog "Hardware or Simulator Target"
+**** Check "Execute target reset (applies to initial launch only)"
+**** In row "e200z4-0" of the grid view:
+***** Check "Initialize target"
+***** Click into "Initialize target script" and enter the appropriate out
+      of these two file designations:
+      ${workspace_loc:/<sampleName>/makefile/debugger/MPC5643L_BOOKE.tcl}
+      or ${workspace_loc:/<sampleName>/makefile/debugger/MPC5643L_VLE.tcl}
+
+[[figHwTarget-initialization]]
+.Final View of wizard to create a new hardware target property object
+image::howToCloneAProject_images/04-hwTarget-initialization.jpg[width="80%"]
+
+*** Select Tab "Memory" of dialog "Hardware or Simulator Target"
+**** In row "e200z4-0" of the grid view:
+***** Check "Memory configuration"
+***** Click into "Memory configuration file" and enter this as file name:
+      ${workspace_loc:/<sampleName>/makefile/debugger/MPC5643L_LS.mem}
+
+[[figHwTarget-memory]]
+.Final View of wizard to create a new HW target: Memory configuration
+image::howToCloneAProject_images/05-hwTarget-memory.jpg[width="80%"]
+
+*** Compare your input with <<figHwTarget-initialization>> and
+    <<figHwTarget-memory>>. Click "Finish" to confirm and be back in page
+    "Hardware or Simulator Connection" of the wizard. Drop down box
+    "Target" shows your newly created hardware target
+** Drop down box "Connection type:": P&E PowerPC Multilink\Multilink Universal\Cyclone
+   Max\OSJTAG
+** A new pane pops up in the dialog. Only tab "Connection" needs
+   attention. Select it
+*** Drop down box "Interface:": USB Multilink, USB Multilink Fx, Embedded
+    OSBDM/OSJTAG - USB Port
+*** Drop down box "Port:": Use defaults, which appear on clicking
+    "Refresh" with the board being connected, e.g. "USB1 : Embedded
+    Qorivva OSBDM/OSJTAG Device (SER01)"
+    
+[[figNewHwConnection]]
+.Final View of wizard to create a new hardware connection property object 
+image::howToCloneAProject_images/06-newHwConnection.jpg[width="90%"]
+
+** Compare your input with <<figNewHwConnection>>. Click "Finish" to
+   confirm and be back in dialog "Debug Configurations"
+** Your debug launch configuration should now look like in
+   <<figDebugConfigurations>>. Click "Apply" to confirm
+     footnote:[This is possible even if you see the error message:
+   "The application file specified in the launch configuration does not
+   exist" This happens if you didn't build the application prior to
+   stepping through this recipe.]
+      but leave the dialog still open
+** Select other launch configuration: "Debug <sampleName> (PRODUCTION)"
+** Select the only existing, just created hardware connection in the
+   still empty drop down box "Connection:"
+
+[[figDebugConfigurations]]
+.The ready to use debug launch configurations
+image::howToCloneAProject_images/08-debugConfigurationsAtClose.jpg[width="90%"]
+
+** Compare with <<figDebugConfigurations>>, click "Apply", then "Close"
+   and be back in the normal workspace
+* Close Eclipse and copy folder `makefile\debugger` of your new sample
+  (only as backup, you never known)
+* Re-open Eclipse with script `CW-IDE.ps1`
+* Click "Run/Debug Configurations...": The debug configuration have been
+  doubled, four configurations show up in total. Two are stored in your
+  workspace folder (bad, no revision control possible), two are stored in
+  the `*.launch` files (good, these can be added to RCS). We need to
+  discard the former two. Unfortunately, both have the same name, so which
+  one to delete?
+** The second ones in the list are normally those to _delete_. Before
+   doing it, double check: Rename the two first ones, the candidates to
+   _keep_
+*** Do rename a launch configuration, select is and add e.g. a character
+    'x' in field Name:" in the right window pane, click "Apply". Same for
+    other configuration. Click "Close", be back in the workspace
+** Leave Eclipse
+** Double check folder `makefile\debugger\EclipseLaunchConfiguration`:
+   Have the two files `Debug*.launch` been renamed according to the
+   previous action? If yes, then the renamed launch configurations are
+   those to keep. Otherwise repeat the check with the others
+* Re-open Eclipse with `CW-IDE.ps1`. Click "Run/Debug Configurations..."
+* Delete the identified two unwanted launch configurations
+* Undo the renaming of the two kept launch configurations
+* Close Eclipse
+* Double-check files in `makefile\debugger\EclipseLaunchConfiguration`.
+  They should show up and the name should be normal again
+* Open Eclipse with `CW-IDE.ps1` and check all launch configurations:
+** Presence
+** All fields show reasonable contents
+** Script based flashing and debugging works for both compile
+   configurations as described in the readme file of the sample
+* Close Eclipse. Rename workspace, undo renaming of original workspace
+* Re-open Eclipse with `CW-IDE.ps1`
+* Import your copied sample as new Eclipse project into the workspace
+* Repeat all tests of the copied project; review the launch
+  configurations, then try compilation, flashing, debugging
+* Remove the temporarily used, now renamed workspace
+* Your done! Add your project to the RCS

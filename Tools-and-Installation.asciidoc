@@ -314,7 +314,7 @@ configuration; put a check mark on "Use File from Launch Configuration".
 See figure <<figRefineFlashTask>> for details.
 
 NOTE: You always need to copy a Book E flash task for other Book E
-applications and a VLE flash task for other VLE tasks.
+applications and a VLE flash task for other VLE applications.
 
 [[figRefineFlashTask]]
 .How to reference the binary file in the new flash task
