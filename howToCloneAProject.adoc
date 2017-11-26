@@ -1,4 +1,4 @@
-== How to clone a project
+== How to clone a sample
 :Author:    Peter Vranken
 :Email:     mailto:Peter_Vranken@Yahoo.de
 :toc:       left
