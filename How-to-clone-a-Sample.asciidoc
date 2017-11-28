@@ -147,7 +147,7 @@ requirements:
 
 [[figImportExistingProject]]
 .Import an existing project into the Eclipse workspace
-image::howToCloneAProject_images/01-importExistingProject.jpg[width="50%"]
+image::How-to-clone-a-Sample.resources/01-importExistingProject.jpg[width="50%"]
 
 * Clean and build both configurations of the Eclipse project (i.e. of the
   copied sample)
@@ -162,7 +162,7 @@ image::howToCloneAProject_images/01-importExistingProject.jpg[width="50%"]
 
 [[figNewConnection]]
 .Use wizard to create a new hardware connection property object
-image::howToCloneAProject_images/03-newConnection.jpg[width="80%"]
+image::How-to-clone-a-Sample.resources/03-newConnection.jpg[width="80%"]
 
 ** Field "Name": HardwareConnectionMPC5643L_LSM_BookE_<sampleName> or
    HardwareConnectionMPC5643L_LSM_VLE_<sampleName>
@@ -188,7 +188,7 @@ image::howToCloneAProject_images/03-newConnection.jpg[width="80%"]
 
 [[figHwTarget-initialization]]
 .Final View of wizard to create a new hardware target property object
-image::howToCloneAProject_images/04-hwTarget-initialization.jpg[width="80%"]
+image::How-to-clone-a-Sample.resources/04-hwTarget-initialization.jpg[width="80%"]
 
 *** Select Tab "Memory" of dialog "Hardware or Simulator Target"
 **** In row "e200z4-0" of the grid view:
@@ -198,7 +198,7 @@ image::howToCloneAProject_images/04-hwTarget-initialization.jpg[width="80%"]
 
 [[figHwTarget-memory]]
 .Final View of wizard to create a new HW target: Memory configuration
-image::howToCloneAProject_images/05-hwTarget-memory.jpg[width="80%"]
+image::How-to-clone-a-Sample.resources/05-hwTarget-memory.jpg[width="80%"]
 
 *** Compare your input with <<figHwTarget-initialization>> and
     <<figHwTarget-memory>>. Click "Finish" to confirm and be back in page
@@ -216,7 +216,7 @@ image::howToCloneAProject_images/05-hwTarget-memory.jpg[width="80%"]
     
 [[figNewHwConnection]]
 .Final View of wizard to create a new hardware connection property object 
-image::howToCloneAProject_images/06-newHwConnection.jpg[width="90%"]
+image::How-to-clone-a-Sample.resources/06-newHwConnection.jpg[width="90%"]
 
 ** Compare your input with <<figNewHwConnection>>. Click "Finish" to
    confirm and be back in dialog "Debug Configurations"
@@ -233,7 +233,7 @@ image::howToCloneAProject_images/06-newHwConnection.jpg[width="90%"]
 
 [[figDebugConfigurations]]
 .The ready to use debug launch configurations
-image::howToCloneAProject_images/08-debugConfigurationsAtClose.jpg[width="90%"]
+image::How-to-clone-a-Sample.resources/08-debugConfigurationsAtClose.jpg[width="90%"]
 
 ** Compare with <<figDebugConfigurations>>, click "Apply", then "Close"
    and be back in the normal workspace
