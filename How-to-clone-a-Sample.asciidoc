@@ -1,28 +1,35 @@
-== How to clone a sample
+= How to clone a TRK-USB-MPC5643L Sample
 :Author:    Peter Vranken
 :Email:     mailto:Peter_Vranken@Yahoo.de
 :toc:       left
 :xrefstyle: short
 
-The samples are not meant ready to use solutions for any particular
-purpose but they are meant a starting point and building blocks for your
-aimed application. Therefore setting up a new development project on the
-basis of one of the samples will be a natural and essential task.
+The TRK-USB-MPC5643L samples are not meant ready to use solutions for any
+particular purpose but they are meant a starting point and building blocks
+for your aimed application. Therefore setting up a new development project
+on the basis of one of the samples will be a natural and essential task.
 Unfortunately, this is not so easy.
 
-Compilation and linkage of the flashable binary file doesn't cause any
-trouble. The makefiles define everything needed and just doing a file copy
-will preserve all required information for the build of your application.
-All you will still have to do is to change a few top level settings like
-target file name and list of source code folders.
+Compilation and linkage of the code from command line doesn't cause any
+trouble. The makefiles define everything needed and just making a file
+copy of an entire sample will preserve all required information for the
+build of your application. All you will still have to do is to change a
+few top level settings like target file name and list of source code
+folders.
 
 The Eclipse part is the challenge and Eclipse is unavoidable for flashing
 and debugging. On the one hand is there a non trivial set of required
 settings for successfully connecting the debugger to the target and on the
-other hand is the way, how Eclipse stores its settings amazingly
-untransparent. All lot of faults can occur and some of these will not even
-hinder you to do your job so that they many stay unrecognized for a while.
-Here are some considerations:
+other hand is the way how Eclipse stores its settings amazingly
+untransparent. A lot of different errors can occur if you try to create a
+new or try to copy an existing Eclipse project. Some of these errors
+will not even hinder you to do your work so that they many stay
+unrecognized for a while.
+
+== Issues with cloning a CodeWarrior Eclipse project
+
+Creating a new CodeWarrior Eclipse project simply by copying and modifying
+an existing one is not so easy. There are several things to consider:
 
 * Eclipse can store settings in the project files (mostly `.project` and
   `.cproject` in the root of an Eclipse project but it can store them in
@@ -41,18 +48,23 @@ Here are some considerations:
   works fine at your side
 ** A way to test is to open a new workspace at another location, import
    the project(s) and retry the complete build, flash, debug procedure
+* If you create an empty, new Eclipse project and fill all properties by
+  learning from an existing sample by watching into its property pages
+  then you will surely end up with settings stored in the workspace and
+  likely with cross references into the properties of that other sample.
+  Copying and modifying an existing sample is still the lesser of the two
+  evils
 * CodeWarrior uses plugins to extend Eclipse with flashing and debugging.
   The plugins use their own concept of storing settings. They add more XML
   files to the root of the Eclipse project
 * The CodeWarrior files are not self-contained. Instead they use
   references to external property objects. Just copying these files
-  together with
-  the rest of a sample to create a new sample fails -- the references point to the
-  same property objects and the copied sample is no longer self-contained.
-  If you try loading your new project in another, unrelated workspace then
-  flashing and/or debugging is no longer possible. The same happens to
-  your team members if they download your project file from the RCS and
-  import it
+  together with the rest of a sample to create a new sample fails -- the
+  references point to the same property objects and the copied sample is
+  no longer self-contained. If you try loading your new project in
+  another, unrelated workspace then flashing and/or debugging is no longer
+  possible. The same happens to your team members if they download your
+  Eclipse project file from the RCS and import it
 * In Eclipse some essential property objects for flashing and debugging
   can be copied with the context menu entry "Duplicate". Using this option
   seems to be exactly what you need and even better then copying (and
@@ -70,12 +82,14 @@ Here are some considerations:
   be read from a shared location. However, to keep the samples
   self-contained and reusable in different, unrelated workspaces, we
   decided to have an identical copy of these files in every sample
-  
+
 It's tricky, time consuming and has a certain potential of frustration to
 overcome these issues. Therefore, we propose a recipe, how to copy an
-existing sample. The recipe is lengthy and it's not always evident, why a
-step is needed. Don't worry, just do it. The recipe meets the following
-requirements:
+existing sample, see below.
+
+== What do we expect from successfully copying a sample?
+
+The proposed recipe meets the following requirements:
 
 * The copied samples stays self-contained. All needed settings files and
   build scripts are contained, there are no cross references to resources
@@ -113,7 +127,9 @@ requirements:
 ** Tip: Don't copy sample "startup". The word _startup_ appears in the
    files in others contexts than as Eclipse project name, which makes later
    search and replace of the sample name more error prone
-* Note, all further steps relate to the copied folder with the new sample
+* Note, all further steps relate to the copied folder with the new sample.
+  The new sample is the starting point for the development of your aimed
+  application
 * Remove three CodeWarrior XML files/folders with project properties from
   the root new sample:
 ** `.cwGeneratedFileSetLog`
