@@ -44,16 +44,48 @@ file, just go the the GitHub root of the project to see.
 This project presents a number of code samples for this hardware and
 toolchain configuration. All samples are intended to support your software
 development. They are no fully elaborated, functional applications but
-they offer building blocks for a true application.
+they offer important reusable building blocks for a true application.
 
-An overview on the available samples is found in the root level readme
-file, just go the the GitHub root of the project to see. The samples are
-collected as sub-folders of the main folders
-https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM[`LSM`]
-(Lock Step Mode) and `DPM` (Decoupled Parallel Mode). Each sample has a
-"readMe", which outlines the functionality and its particular added value.
+== The samples
 
-// todo dito
+The samples are listed at
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/. They
+are provided in Book E and in VLE implementation.
+
+The most prominent embedded sample is the blinking LED, called
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/startup["startup"]
+in this project. While it is not of any use as such it does contain a lot
+of reusable stuff for real development: As there is the toolchain setup
+(compiler, linker, flash tool, debugger), a powerful, generic, fully
+reusable makefile and a clean piece of startup code -- either in Book E or
+VLE instruction set -- , which will suffice for most applications. Remove
+the LED blink code and start writing your application but don't loose time
+with setting up your development environment.
+
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/printf["printf"]
+adds a serial communication interface with a terminal program running on
+the host computer, that can be used with formatted output through the C
+library functions `printf` and Co.
+
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/RTOS["RTOS"]
+is the very lean implementation of a reusable real time operating system
+offering the functionality similar to an OSEK/VDX kernel of conformance
+class BCC1 or BCC2.
+
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/ADC["ADC"]
+adds the reusable implementation of an analog input driver. Furthermore it
+provides a reusable module for reading the test and calibration data page
+of the MPC5643L.
+
+All samples are self-contained. There are some common elements, which are
+same in some or all samples, like startup code and makefile. It would be
+natural to put them in a shared directory and reuse them across the
+samples. We decided not to do so in order to make the reuse of the samples
+as simple as possible. Once you have installed the tools you will be able
+to copy any sample to an arbitrary local directory and either run the
+makefile from the command line or use the CodeWarrior IDE with our Eclipse
+project file to build the sample. The CodeWarrior IDE is in either case
+required to flash and debug the built software.
 
 == Installation
 
