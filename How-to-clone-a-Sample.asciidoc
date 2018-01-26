@@ -32,7 +32,7 @@ Creating a new CodeWarrior Eclipse project simply by copying and modifying
 an existing one is not so easy. There are several things to consider:
 
 * Eclipse can store settings in the project files (mostly `.project` and
-  `.cproject` in the root of an Eclipse project but it can store them in
+  `.cproject` in the root of an Eclipse project) but it can store them in
   the local workspace, too. The requirement is clear, all settings, which
   are needed for repeating the build, for flashing and debugging belong to
   the project part of the settings and all personal customization like
@@ -76,7 +76,7 @@ an existing one is not so easy. There are several things to consider:
   shallow copy of the objects, where a deep copy would be essential.
   Unfortunately, you cannot make a deep copy yourself by iterating through
   the entire object and making a shallow copy for each sub-element, bottom
-  up: For the deeper, nested objects there's simply no copy operation
+  up: For the deeper, nested objects there's simply no duplicate operation
   offered any more
 * At some locations the property set is transparent in that a property is
   a reference to a file and the file contains in readable format what it
