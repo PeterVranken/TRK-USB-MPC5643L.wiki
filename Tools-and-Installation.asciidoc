@@ -50,7 +50,7 @@ Architecture Book E and the newer, more compact VLE instructions. This
 projects provides code samples for both and you will require a GCC
 supporting VLE to build all samples. Unfortunately, most download sites
 still offer only the elder Book E GCC and the VLE compilers have other
-command line options than these. So, even if you only want to build only
+command line options than these. So, even if you want to build only
 the Book E samples, you will require the VLE compiler.
   footnote:[Alternatively, you may consider reworking the compiler and
 linker settings in the makefile rules. See
@@ -81,19 +81,19 @@ are found in. The variable can be set persistently or locally in the
 process, you are starting the compilation from (i.e. a shell window,
 Emacs, Eclipse, etc.). Doing so, easily allows to exchange the compiler
 revision on the fly. For Windows users a PowerShell script has been added
-to support dynamic setting of the variable and the system search path
-variable `PATH`. Open PowerShell only by double-click on the provided
-shortcut
+to support dynamic setting of the variable and of the system search path
+variable `PATH`. Open PowerShell by double-click on the provided shortcut
 (https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/powershell.exe.lnk)
 and everything is well-prepared for building the code. Note, prior to
 using the shortcut, you will have to customize the sub-script
 https://github.com/PeterVranken/TRK-USB-MPC5643L/blob/master/setEnv.ps1[setEnv.ps1].
 Open it in a text editor and look for all tags `TODO`.
 
-At this point you should be able to build the samples from the
-command line. Open a shell window, set the environment variable
-`GCC_POWERPC_HOME`, add the path `%GCC_POWERPC_HOME%\bin` holding the
-compiler's executables to the search path and type:
+At this point you should be able to build the samples from the command
+line. Open a shell window either with the customized PowerShell link or
+otherwise set the environment variable `GCC_POWERPC_HOME` and add the path
+`%GCC_POWERPC_HOME%\bin` holding the compiler's executables to the search
+path. Then type:
 
     (gcm make).path
     (gcm mingw32-make).path
@@ -101,7 +101,7 @@ compiler's executables to the search path and type:
     (gcm powerpc-eabivle-gcc).path
     (gcm cp.exe).path
     (gcm echo.exe).path
-    cd <rootFolderOfProject>\LSM\Startup
+    cd <rootFolderOfProject>\LSM\startup
     dir GNUmakefile
     make help
     make -s build
@@ -178,7 +178,7 @@ control system.)
 Load the Eclipse projects from this GitHub project into your workspace. To
 do so, right-click "Import..." in the project explorer view to the left.
 Choose "General/Existing Projects into Workspace" and browse to folder
-`<rootFolderOfProject>\DPM`. All listed sample projects may be imported.
+`<rootFolderOfProject>\LSM`. All listed sample projects may be imported.
 Do not check "Copy projects into workspace". See figure
 <<figImportProjects>>.
 
