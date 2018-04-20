@@ -145,10 +145,9 @@ recipe:
 * Replace the sample name in the contents of following files. Use an
   editor to do so:
 ** `.cproject`, `.project`, `GNUmakefile` in the sample's root folder
-** The two launch configurations in folder
-   `makefile\debugger\EclipseLaunchConfiguration`, you had renamed just
-   before. (`Show system environment.launch` doesn't contain the sample
-   name)
+** The launch configurations in folder
+   `makefile\debugger\EclipseLaunchConfiguration`, those you had renamed
+   just before and `Show system environment.launch`
 ** Two flash scripts, `flashDEBUG.tcl` and `flashPRODUCTION.tcl`, in
    folder `makefile\debugger`
 * Close Eclipse and rename the Eclipse workspace folder `workspaceCW`, which
@@ -293,4 +292,9 @@ image::How-to-clone-a-Sample.resources/08-debugConfigurationsAtClose.jpg[width="
 * Repeat all tests of the copied project; review the launch
   configurations, then try compilation, flashing, debugging
 * Remove the temporarily used, now renamed workspace
-* Your done! Add your project to the RCS
+* Add your project to the RCS. The Code Warrior Eclipse has
+  placed some files in the root of the project, which must not be put
+  under version control:
+** Folder `.setting`
+** File `.cwGeneratedFileSetLog`
+* Your done!
