@@ -127,6 +127,10 @@ recipe:
   `LSM`
 ** Copy a sample supporting the aimed instruction set, don't copy a
    Book E sample if you want to have a VLE application and vice versa
+** Tip: Consider copying sample "kernelBuilder" if (and only if) you need
+   to support both instruction sets. This sample merges both startup
+   assembler files and provides scripts, which let you select the
+   instruction set at compile time
 ** Tip: Don't copy sample "startup". The word _startup_ appears in the
    files in others contexts than as Eclipse project name, which makes later
    search and replace of the sample name more error-prone
