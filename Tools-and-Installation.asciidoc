@@ -228,6 +228,11 @@ The flash ROM of the MPC5643L is erased and the binary file
 `<rootFolderOfSample>\bin\ppc\DEBUG\TRK-USB-MPC5643L-<sample>.elf` is
 downloaded and flashed.
 
+Note, the samples may use slightly differently named scripts or the
+scripts may have addtional arguments, e.g. to select either the Book E or
+VLE build artifacts. Please, refer to the samples' readme for dedicated
+explanation.
+
 After flashing, the software can be started either by pressing the reset
 button on the evaluation board or by launching the related, pre-configured
 Eclipse debug configuration. (Go to the menu, "Run/Debug
