@@ -134,6 +134,22 @@ The installation is done according to the guidance of the installer. The
 installation path should better not contain blanks, although this is
 likely not essential for the CodeWarrior installation.
 
+NOTE: Meanwhile (Nov 2018) the NXP download page offers CodeWarrior 11
+instead of 10.7.
+
+The functionality with respect to this project is just the same, all
+explanations given for 10.7 hold for 11, too. However, there's a major
+difference, which makes 10.7 the better choice (if you manage to still get
+the installer): CodeWarrior 11 is license restricted. At download time you
+receive a 30 days evaluation license. (CodeWarrior 10.7 comes along with a
+perpetual license.) There's no functional impact; when the CodeWarrior 11
+license expires all functionality we require for this project is still
+available. We can build the software, flash and debug it just as before.
+The only apparent difference in behavior is the warning about the elapsed
+license, which pops up on starting the IDE. Using CodeWarrior 11 is
+technically possible but no longer legally correct, while with CodeWarrior
+10.7 we have no such issues.
+
 === Opening the IDE
 
 The CodeWarrior can be used for compilation and linkage, too. The supplied
