@@ -142,27 +142,25 @@ The installation is done according to the guidance of the installer. The
 installation path should better not contain blanks, although this is
 likely not essential for the CodeWarrior installation.
 
-Note, meanwhile (Apr 2019) the NXP download page offers CodeWarrior 11.1
-instead of 10.7. The license scheme has changed. The 10.7 license was
-unlimited in time. The 11.1 license expires after 30 days but this
-restricts only the anyway not used CodeWarrior compiler. The IDE remains
-usable for flashing and debugging and this is what we actually need.
-
-WARNING: Please read the license terms carefully to see, whether the use
-as flash tool and debugger is still legal after the thirty days.
+NOTE: Meanwhile (Apr 2019) the NXP download page offers CodeWarrior 11.1
+instead of 10.7. 
 
 The functionality with respect to this project is just the same, all
-explanations given for 10.7 hold for 11, too. However, there's a major
+explanations given for 10.7 hold for 11.1, too. However, there's a major
 difference, which makes 10.7 the better choice (if you manage to still get
-the installer): CodeWarrior 11 is license restricted. At download time you
-receive a 30 days evaluation license. (CodeWarrior 10.7 comes along with a
-perpetual license.) There's no functional impact; when the CodeWarrior 11
-license expires all functionality we require for this project is still
-available. We can build the software, flash and debug it just as before.
-The only apparent difference in behavior is the warning about the elapsed
-license, which pops up on starting the IDE. Using CodeWarrior 11 is
-technically possible but no longer legally correct, while with CodeWarrior
-10.7 we have no such issues.
+the installer): CodeWarrior 11.1 is license restricted. At download time
+you receive a 30 days evaluation license. (CodeWarrior 10.7 comes along
+with a perpetual license.) There's no functional impact; all functionality
+we require for this project is still available, when the CodeWarrior 11.1
+license expires. We can build the software, flash and debug it just as
+before. The only apparent difference in behavior is the warning about the
+elapsed license, which pops up on starting the IDE. The use of the
+internal CodeWarrior compiler is likely inhibited but this doesn't affect
+our projects.
+
+WARNING: Please read the license terms carefully to see, whether the use
+of CodeWarrior 11.1 as flash tool and debugger is still legal after the
+thirty days.
 
 === Opening the IDE
 
