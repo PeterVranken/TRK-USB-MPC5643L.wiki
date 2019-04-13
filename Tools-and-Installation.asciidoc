@@ -1,9 +1,17 @@
 = Tools and Installation
-:Author:    Peter Vranken
-:Email:     mailto:Peter_Vranken@Yahoo.de
-:Revision:  1
-:toc:       left
+:Author:            Peter Vranken
+:Email:             mailto:Peter_Vranken@Yahoo.de
+:toc:               left
+//:toclevels:         3
 :numbered:
+//:xrefstyle:         short
+//:sectanchors:       // Have URLs for chapters (http://.../#section-name)
+:icons:             font
+:caution-caption:   :fire:
+:important-caption: :exclamation:
+:note-caption:      :paperclip:
+:tip-caption:       :bulb:
+:warning-caption:   :warning:
 
 == Overview
 
@@ -134,8 +142,14 @@ The installation is done according to the guidance of the installer. The
 installation path should better not contain blanks, although this is
 likely not essential for the CodeWarrior installation.
 
-NOTE: Meanwhile (Nov 2018) the NXP download page offers CodeWarrior 11
-instead of 10.7.
+Note, meanwhile (Apr 2019) the NXP download page offers CodeWarrior 11.1
+instead of 10.7. The license scheme has changed. The 10.7 license was
+unlimited in time. The 11.1 license expires after 30 days but this
+restricts only the anyway not used CodeWarrior compiler. The IDE remains
+usable for flashing and debugging and this is what we actually need.
+
+WARNING: Please read the license terms carefully to see, whether the use
+as flash tool and debugger is still legal after the thirty days.
 
 The functionality with respect to this project is just the same, all
 explanations given for 10.7 hold for 11, too. However, there's a major
