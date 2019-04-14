@@ -3,7 +3,7 @@
 :Email:             mailto:Peter_Vranken@Yahoo.de
 :toc:               left
 //:toclevels:         3
-:numbered:
+//:numbered:
 //:xrefstyle:         short
 //:sectanchors:       // Have URLs for chapters (http://.../#section-name)
 :icons:             font
