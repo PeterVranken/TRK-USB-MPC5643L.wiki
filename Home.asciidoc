@@ -47,7 +47,7 @@ used in this project have been designed to run under Linux. Please note,
 that this has not been tested yet.
 
 The configuration for this project is outlined in the root level readme
-file, just go the https://github.com/PeterVranken/TRK-USB-MPC5643L[GitHub root]
+file, just go the https://github.com/PeterVranken/TRK-USB-MPC5643L[GitHub root^]
 of the project to see.
 
 // todo Shape a shared location for this information, have link here
