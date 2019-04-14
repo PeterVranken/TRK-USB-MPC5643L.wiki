@@ -2,12 +2,22 @@
 = TRK-USB-MPC5643L -- Open Source Toolchain Support for a low-cost PowerPC Evaluation Board
 :Author:    Peter Vranken
 :Email:     mailto:Peter_Vranken@Yahoo.de
-:Revision:  1
 :toc:       left
+//:toclevels:         3
+//:numbered:
+//:xrefstyle:         short
+//:sectanchors:       // Have URLs for chapters (http://.../#section-name)
+:icons:             font
+:caution-caption:   :fire:
+:important-caption: :exclamation:
+:note-caption:      :paperclip:
+:tip-caption:       :bulb:
+:warning-caption:   :warning:
+
 
 == Introduction
 
-This project aims to support the software development for the NXP PowerPC
+This project aims at supporting the software development for the NXP PowerPC
 microcontroller MPC5643L with professional yet free of charge software
 development tools. It's not difficult to find a GNU C cross compiler for the
 PowerPC architecture in the Internet but as a matter of experience it's
@@ -17,34 +27,36 @@ another matter to flash it and to find and setup a debugger to step through
 it.
 
 .The NXP evaluation board TRK-USB-MPC5643L
-image::images_Home/TRK-USB-MPC5643L.jpg[TRK-USB-MPC5643L,60%,align="center"]
+image::images_Home/TRK-USB-MPC5643L.jpg[TRK-USB-MPC5643L,80%]
 
 None of these tasks can be solved in general. There are too many
-dependencies on the host machine, the specific chip from the PowerPC
-family and the hardware board it is mounted on. Any imaginable
-configuration of these will need particular investigation and specific
-solutions. This project focuses on a single such configuration and offers
-a clean solution for that one. It might be possible or not possible, more
-or less difficult or more or less effortful to migrate this solution to other
-revisions or ports of GCC or other derivates from the microcontroller
-family but this is considered your responsibility and out of scope of this
-project.
+dependencies on the host machine, the tool revisions, the specific chip
+from the PowerPC family and the hardware board it is mounted on. Any
+imaginable configuration of these will need particular investigation and
+specific solutions. This project focuses on a single such configuration
+and offers a clean, professional level solution for that one. It might be
+possible or not possible, more or less difficult or more or less effortful
+to migrate this solution to other revisions or ports of GCC or other
+derivates from the microcontroller family but this is considered your
+responsibility and out of scope of this project.
 
 An important exception is the choice of the host machine. We don't expect
 problems with Linux. GCC is anyway a native UNIX tool, Cygwin is obsolete
-by nature, the CodeWarrior is available for UNIX, too, and the makefiles
+by nature, the CodeWarrior is available for Linux, too, and the makefiles
 used in this project have been designed to run under Linux. Please note,
 that this has not been tested yet.
 
 The configuration for this project is outlined in the root level readme
-file, just go the the GitHub root of the project to see.
+file, just go the https://github.com/PeterVranken/TRK-USB-MPC5643L[GitHub root]
+of the project to see.
 
 // todo Shape a shared location for this information, have link here
 
-This project presents a number of code samples for this hardware and
+The project presents a number of code samples for this hardware and
 toolchain configuration. All samples are intended to support your software
 development. They are no fully elaborated, functional applications but
-they offer important reusable building blocks for a true application.
+they offer high quality building blocks for a true application. The next
+section gives an overview.
 
 == The samples
 
@@ -64,7 +76,7 @@ with setting up your development environment.
 
 https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/printf["printf"]
 adds a serial communication interface with a terminal program running on
-the host computer, that can be used with formatted output through the C
+the host computer that can be used with formatted output through the C
 library functions `printf` and Co.
 
 https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/ADC["ADC"]
@@ -77,6 +89,11 @@ is the very lean implementation of a reusable real time operating system
 offering the functionality similar to an OSEK/VDX kernel of conformance
 class BCC1 or BCC2.
 
+https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/safe-RTOS-VLE["safe-RTOS"]
+is the not so lean technically ISO 26262 compliant variant of the previous
+with an additional process and privileges management concept that
+implements the _freedom-from-interference_ paradigm.
+
 https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/kernelBuilder["kernelBuilder"]
 is an assembler written software platform that provides a C API for
 interrupt processing, system calls and context switches: Design your own
@@ -86,7 +103,7 @@ coding paradigm.
 https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/LSM/RTuinOS["RTuinOS"]
 is the proof of concept of kernelBuilder: RTuinOS, the event based Real
 Time Operating System (RTOS) for Arduino, could be ported to the e200z4
-core with a surprising little amount of changes.
+core with a surprisingly little amount of changes.
 
 All samples are self-contained. There are some common elements, which are
 same in some or all samples, like startup code and makefile. It would be
@@ -100,20 +117,20 @@ required to flash and debug the built software.
 
 == Installation
 
-Please, find more details on installing the required development tools in
-Wiki page
+Please, find more details on installing the required development tools
+in Wiki page
 https://github.com/PeterVranken/TRK-USB-MPC5643L/wiki/Tools-and-Installation[Tools
 and Installation].
 
 == Documentation
 
-Each sample has a "readMe", which outlines the functionality and its
-particular added value.
-
-The code and scripts are documented by source code comments.
-
-Most relevant documentation about the evaluation board and the
-microcontroller has been collected in root level folder
-https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/doc[`doc`]
-and much, much more can be found in the Internet.
-
+* The https://github.com/PeterVranken/TRK-USB-MPC5643L/wiki[Wiki pages] of
+  this project tell more about download and installation of the tools and
+  how to run the samples
+* Each sample has a "readMe", which outlines the functionality and its
+  particular added value
+* The code and scripts are documented by source code comments
+* Most relevant documentation about the evaluation board and the
+  microcontroller has been collected in folder
+  https://github.com/PeterVranken/TRK-USB-MPC5643L/tree/master/doc[doc]
+  and much, much more can be found in the Internet
