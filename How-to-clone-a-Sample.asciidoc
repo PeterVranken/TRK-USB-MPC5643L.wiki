@@ -23,7 +23,7 @@ settings for successfully connecting the debugger to the target and on the
 other hand is the way how Eclipse stores its settings amazingly
 untransparent. A lot of different errors can occur if you try to create a
 new or try to copy an existing Eclipse project. Some of these errors
-will not even hinder you to do your work so that they many stay
+will not even hinder you to do your work so that they may stay
 unrecognized for a while.
 
 == Issues with cloning a CodeWarrior Eclipse project
@@ -60,8 +60,8 @@ an existing one is not so easy. There are several things to consider:
 * CodeWarrior uses plugins to extend Eclipse with flashing and debugging.
   The plugins have their own concept of storing settings. They add more XML
   files to the root of the Eclipse project
-* The CodeWarrior files are not self-contained. Instead they use
-  references to external property objects. Just copying these files
+* The CodeWarrior configuration files are not self-contained. Instead they
+  use references to external property objects. Just copying these files
   together with the rest of a sample to create a new sample fails -- the
   references point to the same property objects and the copied sample is
   no longer self-contained. If you try loading your new project in
@@ -70,7 +70,7 @@ an existing one is not so easy. There are several things to consider:
   Eclipse project file from the RCS and import it
 * In Eclipse some essential property objects for flashing and debugging
   can be copied with the context menu entry "Duplicate". Using this option
-  seems to be exactly what you need and even better then copying (and
+  seems to be exactly what you need and even better than copying (and
   modifying) some configuration files outside Eclipse (and without
   awareness of Eclipse). Unfortunately, the operation only implements a
   shallow copy of the objects, where a deep copy would be essential.
